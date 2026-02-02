@@ -1,0 +1,5 @@
+#!/bin/bash
+[[ -z "$1" ]] && echo "Uso: gh rename nuevo-nombre [remote]" && exit 1
+
+gh repo rename "$1" && \
+git remote set-url "${2:-origin}" $(gh repo view --json url -q .url)
